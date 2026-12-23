@@ -1,10 +1,639 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<title>SP2S</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sp2s20261215 | 台灣現貨電子煙專賣</title>
+<meta name="description" content="sp2s20261215 精選煙油、主機、空彈殼，台灣現貨直送。LINE 一對一客服下單。">
+<style>
+:root{
+  --ink:#16181d;
+  --ink-soft:#5c616b;
+  --line:#e7e8ec;
+  --bg:#ffffff;
+  --bg-soft:#f6f7f9;
+  --brand:#ff6a00;
+  --brand-dark:#e85d00;
+  --sale:#e4002b;
+  --radius:14px;
+  --max:1180px;
+  --shadow-sm:0 1px 2px rgba(16,18,23,.06),0 4px 14px rgba(16,18,23,.05);
+  --shadow-md:0 10px 30px rgba(16,18,23,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang TC","Hiragino Sans TC","Noto Sans TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+/* ============ 公告條 ============ */
+.topbar{
+  background:var(--ink);color:#fff;font-size:13px;letter-spacing:.02em;
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:center;gap:14px;min-height:36px;text-align:center}
+.topbar a{color:#ffd9bd;border-bottom:1px solid rgba(255,217,189,.5)}
+
+/* ============ 標頭 ============ */
+.header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.header__row{display:flex;align-items:center;gap:18px;height:70px}
+.logo{font-weight:800;font-size:19px;letter-spacing:.06em;white-space:nowrap}
+.logo span{color:var(--brand)}
+.nav{display:flex;align-items:center;gap:22px;flex:1;justify-content:center;font-size:14.5px;color:#2f333b}
+.nav a{padding:6px 0;position:relative;white-space:nowrap;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--brand);transition:right .25s}
+.nav a:hover{color:var(--brand)}
+.nav a:hover::after{right:0}
+.head-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:#cfd2d9;background:var(--bg-soft)}
+.icon-btn svg{width:18px;height:18px;stroke:#2f333b;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* LINE 按鈕 */
+.btn-line{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#06c755;color:#fff;font-weight:700;font-size:14px;
+  padding:10px 18px;border-radius:999px;
+  box-shadow:0 6px 16px rgba(6,199,85,.28);
+  transition:transform .18s,box-shadow .18s,background .18s;
+  white-space:nowrap;
+}
+.btn-line:hover{background:#05b64e;transform:translateY(-1px);box-shadow:0 10px 22px rgba(6,199,85,.34)}
+.btn-line svg{width:16px;height:16px;fill:#fff}
+.menu-toggle{display:none}
+
+/* ============ 主視覺輪播 ============ */
+.hero{position:relative;background:#0d0f13;overflow:hidden}
+.hero__viewport{position:relative;height:clamp(360px,46vw,540px)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none;display:grid;grid-template-columns:1.02fr .98fr}
+.slide.is-active{opacity:1;pointer-events:auto}
+.slide__media{position:relative;overflow:hidden;background:#0d0f13;display:flex;align-items:center;justify-content:center;padding:26px 30px 26px 6px}
+.slide__media img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.slide__media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,15,19,.9),rgba(13,15,19,0) 32%);pointer-events:none}
+.slide__content{
+  position:relative;z-index:2;order:-1;display:flex;flex-direction:column;justify-content:center;
+  align-items:flex-start;padding:0 clamp(24px,5vw,80px);color:#fff;max-width:640px;
+}
+.slide__kicker{
+  display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  color:#ffb27a;border:1px solid rgba(255,178,122,.45);border-radius:999px;
+  padding:5px 12px;margin-bottom:18px;
+}
+.slide__title{font-size:clamp(26px,3.6vw,46px);line-height:1.22;font-weight:800;margin:0 0 14px;letter-spacing:.01em}
+.slide__desc{color:#b9bfc9;font-size:15px;margin:0 0 26px;max-width:26em}
+.slide .btn-line{padding:12px 26px;font-size:15px}
+.hero__arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+  width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);cursor:pointer;
+  background:rgba(255,255,255,.10);backdrop-filter:blur(6px);
+  display:grid;place-items:center;transition:.2s;
+}
+.hero__arrow:hover{background:rgba(255,255,255,.24)}
+.hero__arrow svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hero__arrow--prev{left:16px}
+.hero__arrow--next{right:16px}
+.hero__dots{position:absolute;bottom:18px;left:0;right:0;z-index:6;display:flex;justify-content:center;gap:9px}
+.hero__dots button{width:9px;height:9px;padding:0;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.38);transition:.25s}
+.hero__dots button.is-active{background:#ff6a00;width:26px;border-radius:999px}
+
+/* ============ 服務亮點 ============ */
+.perks{border-bottom:1px solid var(--line);background:#fff}
+.perks__row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 0}
+.perk{display:flex;align-items:center;gap:10px;justify-content:center;font-size:14px;color:#3a3f47}
+.perk svg{width:22px;height:22px;stroke:var(--brand);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ============ 區塊標題 ============ */
+.section{padding:56px 0}
+.section__head{text-align:center;margin-bottom:34px}
+.section__head h2{font-size:clamp(21px,2.6vw,28px);margin:0 0 8px;letter-spacing:.02em}
+.section__head p{margin:0;color:var(--ink-soft);font-size:14px}
+
+/* ============ 商品卡 ============ */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#dfe1e6}
+.card__media{position:relative;background:var(--bg-soft);aspect-ratio:1/1;overflow:hidden}
+.card__media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card__media img{transform:scale(1.04)}
+.badge-sale{
+  position:absolute;top:12px;left:12px;z-index:2;
+  background:var(--sale);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;
+  padding:4px 9px;border-radius:6px;
+}
+.card__body{padding:16px 16px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card__title{font-size:14px;line-height:1.55;margin:0;color:#22262e;height:calc(1.55em * 3);overflow:hidden}
+.card__price{display:flex;align-items:baseline;gap:9px;margin-top:auto}
+.card__price del{color:#9aa0aa;font-size:13px}
+.card__price strong{color:var(--sale);font-size:19px;font-weight:800;letter-spacing:.01em}
+.card__cta{
+  margin-top:4px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid #06c755;color:#06a948;font-size:13.5px;font-weight:700;
+  padding:9px 12px;border-radius:9px;transition:.2s;
+}
+.card__cta:hover{background:#06c755;color:#fff}
+.card__cta svg{width:14px;height:14px;fill:currentColor}
+
+/* ============ 分類 ============ */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.cat{position:relative;display:block;border-radius:var(--radius);overflow:hidden;aspect-ratio:1/1;background:#111}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,.05) 45%)}
+.cat:hover img{transform:scale(1.06)}
+.cat__label{position:absolute;left:0;right:0;bottom:0;z-index:2;text-align:center;color:#fff;font-size:20px;font-weight:800;letter-spacing:.12em;padding:44px 12px 18px;background:linear-gradient(to top,rgba(8,9,12,.88),rgba(8,9,12,.45) 55%,rgba(8,9,12,0))}
+.cat__label small{display:block;font-size:12px;font-weight:500;letter-spacing:.06em;opacity:.8;margin-top:4px}
+
+/* ============ 品牌說明 ============ */
+.about{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about__inner{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.about h2{font-size:clamp(20px,2.4vw,26px);margin:0 0 14px}
+.about p{color:var(--ink-soft);font-size:14.5px;margin:0 0 12px}
+.about ul{margin:0 0 22px;padding-left:18px;color:var(--ink-soft);font-size:14.5px}
+.about li{margin-bottom:6px}
+.about__media img{border-radius:var(--radius);box-shadow:var(--shadow-md)}
+
+/* ============ 頁尾 ============ */
+.footer{background:#111318;color:#c8ccd4;padding:56px 0 0;font-size:14px}
+.footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1.3fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.09)}
+.footer h3{color:#fff;font-size:15px;margin:0 0 16px;letter-spacing:.04em}
+.footer p{color:#9aa1ad;margin:0 0 8px;line-height:1.75}
+.footer__links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}
+.footer__links a{color:#a9b0bc;transition:color .2s}
+.footer__links a:hover{color:#fff}
+.subscribe{display:flex;gap:8px;margin-top:6px}
+.subscribe input{
+  flex:1;min-width:0;background:#1b1e25;border:1px solid #2b2f38;color:#fff;
+  border-radius:9px;padding:11px 13px;font-size:14px;outline:none;
+}
+.subscribe input::placeholder{color:#767d89}
+.subscribe input:focus{border-color:#06c755}
+.subscribe button{
+  border:none;border-radius:9px;background:var(--brand);color:#fff;font-weight:700;
+  padding:0 18px;cursor:pointer;transition:.2s;
+}
+.subscribe button:hover{background:var(--brand-dark)}
+.footer__bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 28px;color:#7b828e;font-size:13px;flex-wrap:wrap}
+.footer__bottom a{color:#9aa1ad}
+
+/* ============ 浮動 LINE ============ */
+.line-float{
+  position:fixed;right:20px;bottom:22px;z-index:90;
+  display:inline-flex;align-items:center;gap:9px;
+  background:#06c755;color:#fff;font-weight:700;font-size:14px;
+  padding:12px 18px;border-radius:999px;
+  box-shadow:0 12px 28px rgba(6,199,85,.36);
+  transition:transform .2s,box-shadow .2s;
+}
+.line-float:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(6,199,85,.45)}
+.line-float svg{width:18px;height:18px;fill:#fff}
+
+/* ============ 響應式 ============ */
+@media (max-width:960px){
+  .nav{display:none}
+  .header__row{height:62px;justify-content:space-between}
+  .menu-toggle{display:grid}
+  .products{grid-template-columns:repeat(2,1fr);gap:16px}
+  .cats{grid-template-columns:1fr 1fr;gap:16px}
+  .about__inner{grid-template-columns:1fr;gap:24px}
+  .footer__grid{grid-template-columns:1fr 1fr;gap:28px}
+  .perks__row{grid-template-columns:1fr 1fr;gap:14px}
+}
+@media (max-width:640px){
+  .topbar{font-size:12px}
+  .hero__viewport{height:auto}
+  .slide{position:relative;display:flex;flex-direction:column;grid-template-columns:none}
+  .slide:not(.is-active){display:none}
+  .slide__media{order:-1;padding:18px 18px 0;aspect-ratio:auto}
+  .slide__media img{width:100%;height:auto;max-height:62vh;object-fit:contain}
+  .slide__media::after{display:none}
+  .slide__content{padding:18px 20px 8px}
+  .slide__title{font-size:26px}
+  .slide__desc{font-size:14px;margin-bottom:20px}
+  .hero__arrow{display:none}
+  .hero__dots{position:static;padding:16px 0 20px;background:#0d0f13}
+  .section{padding:40px 0}
+  .products{gap:12px}
+  .card__body{padding:12px 12px 16px}
+  .card__title{font-size:13px}
+  .card__price strong{font-size:17px}
+  .card__cta{font-size:12.5px;padding:8px 10px}
+  .cats{grid-template-columns:1fr}
+  .cat{aspect-ratio:4/3}
+  .footer__grid{grid-template-columns:1fr}
+  .footer__links{grid-template-columns:1fr 1fr}
+  .line-float{right:14px;bottom:14px;padding:10px 15px;font-size:13px}
+  .header .head-actions .icon-btn{display:none}
+}
+
+/* 手機抽屜選單 */
+.drawer{
+  position:fixed;inset:0;z-index:100;display:none;
+}
+.drawer.is-open{display:block}
+.drawer__mask{position:absolute;inset:0;background:rgba(10,12,16,.5)}
+.drawer__panel{
+  position:absolute;top:0;left:0;bottom:0;width:80%;max-width:320px;background:#fff;
+  padding:22px 20px;display:flex;flex-direction:column;gap:6px;
+  animation:slideIn .25s ease both;
+}
+@keyframes slideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.drawer__panel a{padding:12px 4px;border-bottom:1px solid var(--line);font-size:15px;color:#22262e}
+.drawer__panel .btn-line{margin-top:18px;justify-content:center}
+.drawer__close{align-self:flex-end;border:none;background:none;font-size:26px;line-height:1;cursor:pointer;color:#7b828e}
+</style>
 </head>
 <body>
-<h1>SP2S 页面已上线</h1>
+
+<!-- ===== 公告條 ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <span>全館台灣現貨・當日出貨</span>
+    <span>｜</span>
+    <a href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">加 LINE 一對一下單 →</a>
+  </div>
+</div>
+
+<!-- ===== 標頭 ===== -->
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="#top">SP2S<span>2026</span></a>
+
+    <nav class="nav">
+      <a href="#products">煙油</a>
+      <a href="#products">主機</a>
+      <a href="#products">空彈殼</a>
+      <a href="#products">拋棄式</a>
+      <a href="#products">煙彈</a>
+      <a href="#categories">分類總覽</a>
+      <a href="#about">關於我們</a>
+    </nav>
+
+    <div class="head-actions">
+      <button class="icon-btn" aria-label="搜尋">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="購物車">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/><path d="M9.5 7V6a2.5 2.5 0 0 1 5 0v1"/></svg>
+      </button>
+      <a class="btn-line" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+        <span>LINE 下單</span>
+      </a>
+      <button class="icon-btn menu-toggle" id="menuOpen" aria-label="選單">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 主視覺 ===== -->
+<section class="hero" id="top">
+  <div class="hero__viewport" id="heroViewport">
+    <div class="slide is-active">
+      <div class="slide__content">
+        <span class="slide__kicker">RELX E-LIQUID 30mg</span>
+        <h1 class="slide__title">悅享新生 即刻行動</h1>
+        <p class="slide__desc">悅刻原廠煙油 30mg，水果、飲料、茶感十款風味，台灣現貨當日出貨。</p>
+        <a class="btn-line" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg><span>LINE 立即選購</span></a>
+      </div>
+      <div class="slide__media">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O34obb90Oo4dGtxXVptc6f1en1f" alt="RELX 悅刻煙油 30mg 全口味">
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide__content">
+        <span class="slide__kicker">NEW ARRIVAL</span>
+        <h2 class="slide__title">精緻工藝 風味全開</h2>
+        <p class="slide__desc">DOTMOD Dotpod Pro 35W 注油主機，皮革質感機身、可調功率，風味層次完整釋放。</p>
+        <a class="btn-line" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg><span>LINE 立即選購</span></a>
+      </div>
+      <div class="slide__media">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MDsLbL8xBo6UBZx9S1pchE4Xnec" alt="DOTMOD Dotpod Pro 注油主機">
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide__content">
+        <span class="slide__kicker">TOKYO MOHOO 30ML</span>
+        <h2 class="slide__title">東京魔盒 15 款經典</h2>
+        <p class="slide__desc">可樂、荔枝、雪碧、養樂多⋯⋯日系調飲風味，一瓶 30ml 大口數享受。</p>
+        <a class="btn-line" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg><span>LINE 立即選購</span></a>
+      </div>
+      <div class="slide__media">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SxIkbax77ogzi2xMLT6cftH9nbe" alt="東京魔盒煙油 15 款口味">
+      </div>
+    </div>
+
+    <button class="hero__arrow hero__arrow--prev" id="heroPrev" aria-label="上一張">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="hero__arrow hero__arrow--next" id="heroNext" aria-label="下一張">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="hero__dots" id="heroDots"></div>
+  </div>
+</section>
+
+<!-- ===== 服務亮點 ===== -->
+<div class="perks">
+  <div class="wrap perks__row">
+    <div class="perk">
+      <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>原廠正品保證</span>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+      <span>台灣現貨速達</span>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4L7 21l1.2-3.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+      <span>LINE 一對一客服</span>
+    </div>
+    <div class="perk">
+      <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span>隱私包裝出貨</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 熱銷商品 ===== -->
+<section class="section" id="products">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Most Popular｜熱銷選品</h2>
+      <p>嚴選人氣煙油、主機與配件，價格透明，LINE 直接下單</p>
+    </div>
+
+    <div class="products">
+
+      <article class="card">
+        <a class="card__media" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+          <span class="badge-sale">SALE</span>
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PMJWbbmVdoNmutx9E4dc2qqfnPh" alt="RELX 悅刻煙油" loading="lazy">
+        </a>
+        <div class="card__body">
+          <h3 class="card__title">RELX悅刻煙油 臺灣正版原裝水果口味電子官方原廠特調風味 適配各類註油式主機 · 台灣現貨</h3>
+          <div class="card__price"><del>NT$520</del><strong>NT$430</strong></div>
+          <a class="card__cta" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+            <span>LINE 詢價下單</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card__media" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+          <span class="badge-sale">SALE</span>
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GruObH9nuoPby5xmdW2c34annKe" alt="東京魔盒煙油" loading="lazy">
+        </a>
+        <div class="card__body">
+          <h3 class="card__title">原廠正品 東京魔盒煙油 30mL｜Tokyo Mohoo 15 款經典口味 瓶裝煙油 注油補充款 清爽選品款式</h3>
+          <div class="card__price"><del>NT$650</del><strong>NT$540</strong></div>
+          <a class="card__cta" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+            <span>LINE 詢價下單</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card__media" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+          <span class="badge-sale">SALE</span>
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LHvYbRSfdoiKnDxgRBScBixLnwg" alt="DOTMOD Dotpod Pro 主機" loading="lazy">
+        </a>
+        <div class="card__body">
+          <h3 class="card__title">DOTMOD Dotpod Pro 佩特里 35W 注油式主機+空倉 多種體驗 強大的風味 簡單的操作 令人印象深刻的電池耐久度</h3>
+          <div class="card__price"><del>NT$420</del><strong>NT$350</strong></div>
+          <a class="card__cta" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+            <span>LINE 詢價下單</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card__media" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+          <span class="badge-sale">SALE</span>
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HNpXblnlvoR4YNx0Bd9cBHJxnif" alt="I.G 可調式主機" loading="lazy">
+        </a>
+        <div class="card__body">
+          <h3 class="card__title">I.G可調式主機 BA主機升級款｜高續航智能屏幕 日常握持 相容範圍廣</h3>
+          <div class="card__price"><del>NT$820</del><strong>NT$750</strong></div>
+          <a class="card__cta" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+            <span>LINE 詢價下單</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card__media" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+          <span class="badge-sale">SALE</span>
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DNgIb5ag6o0GxqxvvjKcJOaYnMc" alt="LANA 空煙彈" loading="lazy">
+        </a>
+        <div class="card__body">
+          <h3 class="card__title">LANA空煙彈 | 1.6ml 發光空倉 · Lanavape 一代通用煙彈殼批發 · 台灣現貨供應</h3>
+          <div class="card__price"><del>NT$3,000</del><strong>NT$2,500</strong></div>
+          <a class="card__cta" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+            <span>LINE 詢價下單</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card__media" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+          <span class="badge-sale">SALE</span>
+          <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VtgybGWC6o8GvxxzIodcOjTCnGd" alt="ILIA 哩亞小煙菸油" loading="lazy">
+        </a>
+        <div class="card__body">
+          <h3 class="card__title">ILIA 哩亞小煙菸油 果汁 3.5% | 30ml 35mg | 低溫萃取 天然精華</h3>
+          <div class="card__price"><del>NT$530</del><strong>NT$420</strong></div>
+          <a class="card__cta" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+            <span>LINE 詢價下單</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 分類 ===== -->
+<section class="section" id="categories" style="padding-top:0">
+  <div class="wrap">
+    <div class="section__head">
+      <h2>Shop by Category｜分類選購</h2>
+      <p>依需求快速找到你要的品項</p>
+    </div>
+    <div class="cats">
+      <a class="cat" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PMJWbbmVdoNmutx9E4dc2qqfnPh" alt="煙油" loading="lazy">
+        <div class="cat__label">煙油<small>多口味・30ml 大容量</small></div>
+      </a>
+      <a class="cat" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LHvYbRSfdoiKnDxgRBScBixLnwg" alt="主機" loading="lazy">
+        <div class="cat__label">主機<small>注油式・可調功率</small></div>
+      </a>
+      <a class="cat" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DNgIb5ag6o0GxqxvvjKcJOaYnMc" alt="空彈殼" loading="lazy">
+        <div class="cat__label">空彈殼<small>一代通用・批發供應</small></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 關於 ===== -->
+<section class="section about" id="about">
+  <div class="wrap about__inner">
+    <div>
+      <h2>關於 sp2s20261215</h2>
+      <p>我們專注台灣本地現貨的電子煙選品，從原廠煙油、注油式主機到空彈殼配件，每一件都經過篩選，讓你在家就能拿到穩定品質。</p>
+      <ul>
+        <li>全館台灣現貨，下單後快速出貨</li>
+        <li>原廠正品，包裝完整、批號可查</li>
+        <li>LINE 一對一客服，選口味、配主機都有人幫你</li>
+        <li>隱私包裝，出貨內容不外露</li>
+      </ul>
+      <a class="btn-line" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+        <span>加 LINE 立即諮詢</span>
+      </a>
+    </div>
+    <div class="about__media">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HNpXblnlvoR4YNx0Bd9cBHJxnif" alt="精選主機" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ===== 頁尾 ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h3>SP2S2026</h3>
+        <p>Discover our curated selection of premium vape products.</p>
+        <p>台灣現貨・原廠正品・LINE 一對一服務</p>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <ul class="footer__links">
+          <li><a href="#about">About us</a></li>
+          <li><a href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">Contact us</a></li>
+          <li><a href="#products">Return policy</a></li>
+          <li><a href="#products">Shipping policy</a></li>
+          <li><a href="#products">Terms of service</a></li>
+          <li><a href="#products">Tracking orders</a></li>
+          <li><a href="#products">Privacy policy</a></li>
+          <li><a href="#products">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Be in the know</h3>
+        <p>Promotions, new products and sales. Directly to your inbox.</p>
+        <form class="subscribe" onsubmit="event.preventDefault();window.open('https://line.me/ti/p/HtTcMfQPYB','_blank');">
+          <input type="email" placeholder="輸入你的 Email" aria-label="Email" required>
+          <button type="submit">訂閱</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>Copyright @2026, sp2s20261215.</span>
+      <span>本產品含尼古丁，未滿 18 歲請勿購買使用。</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== 浮動 LINE ===== -->
+<a class="line-float" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+  <span>LINE 客服</span>
+</a>
+
+<!-- ===== 手機選單 ===== -->
+<div class="drawer" id="drawer">
+  <div class="drawer__mask" id="menuMask"></div>
+  <div class="drawer__panel">
+    <button class="drawer__close" id="menuClose" aria-label="關閉">×</button>
+    <a href="#products">煙油</a>
+    <a href="#products">主機</a>
+    <a href="#products">空彈殼</a>
+    <a href="#products">拋棄式</a>
+    <a href="#products">煙彈</a>
+    <a href="#categories">分類總覽</a>
+    <a href="#about">關於我們</a>
+    <a class="btn-line" href="https://line.me/ti/p/HtTcMfQPYB" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10c0 2.4 1.4 4.6 3.6 6-.2.8-.9 2.6-1 3-.1.5.2.5.5.4.3-.1 2.4-1.5 3.4-2.1.8.1 1.6.2 2.5.2 5.5 0 10-3.6 10-8S17.5 2 12 2z"/></svg>
+      <span>LINE 下單</span>
+    </a>
+  </div>
+</div>
+
+<script>
+/* ===== 輪播 ===== */
+(function(){
+  var slides = document.querySelectorAll('#heroViewport .slide');
+  var dotsBox = document.getElementById('heroDots');
+  var idx = 0, timer = null;
+
+  slides.forEach(function(_, i){
+    var b = document.createElement('button');
+    b.setAttribute('aria-label', '第 ' + (i + 1) + ' 張');
+    if (i === 0) b.classList.add('is-active');
+    b.addEventListener('click', function(){ go(i); restart(); });
+    dotsBox.appendChild(b);
+  });
+  var dots = dotsBox.querySelectorAll('button');
+
+  function go(n){
+    idx = (n + slides.length) % slides.length;
+    slides.forEach(function(s, i){ s.classList.toggle('is-active', i === idx); });
+    dots.forEach(function(d, i){ d.classList.toggle('is-active', i === idx); });
+  }
+  function next(){ go(idx + 1); }
+  function restart(){ clearInterval(timer); timer = setInterval(next, 6000); }
+
+  document.getElementById('heroPrev').addEventListener('click', function(){ go(idx - 1); restart(); });
+  document.getElementById('heroNext').addEventListener('click', function(){ next(); restart(); });
+
+  var vp = document.getElementById('heroViewport');
+  vp.addEventListener('mouseenter', function(){ clearInterval(timer); });
+  vp.addEventListener('mouseleave', restart);
+
+  /* 觸控滑動 */
+  var sx = 0;
+  vp.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  vp.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) < 40) return;
+    dx < 0 ? next() : go(idx - 1);
+    restart();
+  }, {passive:true});
+
+  restart();
+})();
+
+/* ===== 手機選單 ===== */
+(function(){
+  var drawer = document.getElementById('drawer');
+  document.getElementById('menuOpen').addEventListener('click', function(){ drawer.classList.add('is-open'); });
+  document.getElementById('menuClose').addEventListener('click', function(){ drawer.classList.remove('is-open'); });
+  document.getElementById('menuMask').addEventListener('click', function(){ drawer.classList.remove('is-open'); });
+  drawer.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ drawer.classList.remove('is-open'); });
+  });
+})();
+</script>
 </body>
 </html>
